@@ -1,0 +1,37 @@
+.filters{
+    max-width:1200px;
+    margin:20px auto;
+    padding:0 20px;
+
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+
+    flex:1;
+    min-width:170px;
+
+    padding:12px 16px;
+
+    border:1px solid #d9d9d9;
+    border-radius:10px;
+
+    background:#fff;
+
+    font-size:15px;
+
+    transition:.25s;
+}
+
+.filters input:focus,
+.filters select:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}

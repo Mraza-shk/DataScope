@@ -76,19 +76,49 @@ def get_jobs(
         result = connection.execute(
             text(f"""
                 SELECT
+
                     j.job_id,
                     j.title,
+                    j.description,
+
                     j.redirect_url,
+
                     j.salary_min,
                     j.salary_max,
-                    j.created_date
+
+                    j.created_date,
+
+                    c.company_name,
+
+                    l.city,
+                    l.state,
+                    l.country,
+
+                    cat.category_name,
+
+                    ct.contract_type
+
                 FROM jobs j
-                JOIN locations l
+
+                LEFT JOIN companies c
+                    ON j.company_id = c.company_id
+
+                LEFT JOIN locations l
                     ON j.location_id = l.location_id
+
+                LEFT JOIN categories cat
+                    ON j.category_id = cat.category_id
+
+                LEFT JOIN contract_types ct
+                    ON j.contract_type_id = ct.contract_type_id
+
                 {where_clause}
+
                 {order_clause}
+
                 LIMIT :limit
                 OFFSET :offset;
+
             """),
             parameters
         )
@@ -104,27 +134,56 @@ def get_jobs(
         }
 
 def get_job_by_id(job_id: int):
-    """
-    Retrieve a single job by its ID.
-    """
 
     with engine.connect() as connection:
 
         result = connection.execute(
+
             text("""
                 SELECT
-                    job_id,
-                    title,
-                    redirect_url,
-                    salary_min,
-                    salary_max,
-                    created_date
-                FROM jobs
-                WHERE job_id = :job_id;
+
+                    j.job_id,
+                    j.title,
+                    j.description,
+
+                    j.redirect_url,
+
+                    j.salary_min,
+                    j.salary_max,
+
+                    j.created_date,
+
+                    c.company_name,
+
+                    l.city,
+                    l.state,
+                    l.country,
+
+                    cat.category_name,
+
+                    ct.contract_type
+
+                FROM jobs j
+
+                LEFT JOIN companies c
+                    ON j.company_id = c.company_id
+
+                LEFT JOIN locations l
+                    ON j.location_id = l.location_id
+
+                LEFT JOIN categories cat
+                    ON j.category_id = cat.category_id
+
+                LEFT JOIN contract_types ct
+                    ON j.contract_type_id = ct.contract_type_id
+
+                WHERE j.job_id = :job_id;
             """),
+
             {
                 "job_id": job_id
             }
+
         )
 
         job = result.mappings().fetchone()

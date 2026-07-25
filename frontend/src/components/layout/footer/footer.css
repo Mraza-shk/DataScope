@@ -1,0 +1,21 @@
+.footer{
+
+    background:#111827;
+
+    color:white;
+
+}
+
+.footer-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    color:#9ca3af;
+
+}

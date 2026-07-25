@@ -1,0 +1,22 @@
+.hero{
+    background:#2563eb;
+    color:white;
+    padding:70px 20px;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:900px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:18px;
+    font-weight:700;
+}
+
+.hero p{
+    font-size:1.1rem;
+    opacity:.9;
+}
