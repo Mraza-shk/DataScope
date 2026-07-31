@@ -1,4 +1,21 @@
 services:
+  
+  frontend:
+    build:
+      context: ./frontend
+
+    container_name: datascope-frontend
+
+    ports:
+      - "5173:5173"
+
+    environment:
+      VITE_API_URL: http://api:8000
+
+    depends_on:
+      - api
+
+    restart: unless-stopped
   api:
     build: .
     container_name: datascope-api

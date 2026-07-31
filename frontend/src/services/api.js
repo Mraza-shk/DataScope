@@ -1,4 +1,4 @@
-const API_URL = "https://datascope-mwhs.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export async function getJobs({
     page = 1,
@@ -27,19 +27,15 @@ export async function getJobs({
         throw new Error("Failed to fetch jobs");
     }
 
-    return await response.json();
+    return response.json();
 }
 
 export async function getJob(jobId) {
-
-    const response = await fetch(
-        `${API_URL}/jobs/${jobId}`
-    );
+    const response = await fetch(`${API_URL}/jobs/${jobId}`);
 
     if (!response.ok) {
         throw new Error("Failed to fetch job");
     }
 
     return response.json();
-
 }
