@@ -34,6 +34,7 @@ DB_USER_ENCODED = quote_plus(DB_USER)
 DB_PASSWORD_ENCODED = quote_plus(DB_PASSWORD)
 
 DATABASE_URL = (
-    f"postgresql://{DB_USER_ENCODED}:{DB_PASSWORD_ENCODED}"
+    f"postgresql://{DB_USER}:{quote_plus(DB_PASSWORD)}"
     f"@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    f"?sslmode=require"
 )
