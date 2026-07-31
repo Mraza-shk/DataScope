@@ -92,19 +92,14 @@ def jobs(
     description="Retrieve complete information about a specific job using its unique ID."
 )
 def get_job_details(
-    job_id: int = Path(
-        ...,
-        ge=1,
-        description="Unique ID of the job."
-    )
+    job_id: int = Path(..., ge=1),
+    db: Session = Depends(get_db),
 ):
-
-    job = get_job_by_id(job_id)
+    job = get_job_by_id(db, job_id)
 
     if job is None:
         raise HTTPException(
-            status_code=404,
-            detail="Job not found."
-        )
+            status_code=404, 
+            detail="Job not found.")
 
     return job

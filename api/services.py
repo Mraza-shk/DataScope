@@ -1,190 +1,154 @@
-from sqlalchemy import text
-
-from src.database import engine
-
 from math import ceil
 
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+
 def get_jobs(
+    db: Session,
     search: str | None = None,
     city: str | None = None,
     state: str | None = None,
     country: str | None = None,
     sort: str = "newest",
     page: int = 1,
-    limit: int = 20
+    limit: int = 20,
 ):
-
     offset = (page - 1) * limit
 
-    with engine.connect() as connection:
+    conditions = []
+    parameters = {}
 
-        conditions = []
-        parameters = {}
+    if search:
+        conditions.append("LOWER(j.title) LIKE LOWER(:search)")
+        parameters["search"] = f"%{search}%"
 
-        if search:
-            conditions.append(
-                "LOWER(j.title) LIKE LOWER(:search)"
-            )
-            parameters["search"] = f"%{search}%"
+    if city:
+        conditions.append("LOWER(l.city) = LOWER(:city)")
+        parameters["city"] = city
 
-        if city:
-            conditions.append(
-                "LOWER(l.city) = LOWER(:city)"
-            )
-            parameters["city"] = city
+    if state:
+        conditions.append("LOWER(l.state) = LOWER(:state)")
+        parameters["state"] = state
 
-        if state:
-            conditions.append(
-                "LOWER(l.state) = LOWER(:state)"
-            )
-            parameters["state"] = state
+    if country:
+        conditions.append("LOWER(l.country) = LOWER(:country)")
+        parameters["country"] = country
 
-        if country:
-            conditions.append(
-                "LOWER(l.country) = LOWER(:country)"
-            )
-            parameters["country"] = country
+    where_clause = ""
+    if conditions:
+        where_clause = "WHERE " + " AND ".join(conditions)
 
-        where_clause = ""
+    order_clause = "ORDER BY j.created_date DESC"
+    if sort == "oldest":
+        order_clause = "ORDER BY j.created_date ASC"
 
-        if conditions:
-            where_clause = "WHERE " + " AND ".join(conditions)
+    total_jobs = db.execute(
+        text(f"""
+            SELECT COUNT(*)
+            FROM jobs j
+            JOIN locations l
+                ON j.location_id = l.location_id
+            {where_clause};
+        """),
+        parameters,
+    ).scalar()
 
-        order_clause = "ORDER BY j.created_date DESC"
+    parameters["limit"] = limit
+    parameters["offset"] = offset
 
-        if sort == "oldest":
-            order_clause = "ORDER BY j.created_date ASC"
+    result = db.execute(
+        text(f"""
+            SELECT
+                j.job_id,
+                j.title,
+                j.description,
+                j.redirect_url,
+                j.salary_min,
+                j.salary_max,
+                j.created_date,
+                c.company_name,
+                l.city,
+                l.state,
+                l.country,
+                cat.category_name,
+                ct.contract_type
 
-        total_jobs = connection.execute(
-            text(f"""
-                SELECT COUNT(*)
-                FROM jobs j
-                JOIN locations l
-                    ON j.location_id = l.location_id
-                {where_clause};
-            """),
-            parameters
-        ).scalar()
+            FROM jobs j
 
-        parameters["limit"] = limit
-        parameters["offset"] = offset
+            LEFT JOIN companies c
+                ON j.company_id = c.company_id
 
-        result = connection.execute(
-            text(f"""
-                SELECT
+            LEFT JOIN locations l
+                ON j.location_id = l.location_id
 
-                    j.job_id,
-                    j.title,
-                    j.description,
+            LEFT JOIN categories cat
+                ON j.category_id = cat.category_id
 
-                    j.redirect_url,
+            LEFT JOIN contract_types ct
+                ON j.contract_type_id = ct.contract_type_id
 
-                    j.salary_min,
-                    j.salary_max,
+            {where_clause}
 
-                    j.created_date,
+            {order_clause}
 
-                    c.company_name,
+            LIMIT :limit
+            OFFSET :offset;
+        """),
+        parameters,
+    )
 
-                    l.city,
-                    l.state,
-                    l.country,
+    jobs = [dict(row) for row in result.mappings()]
 
-                    cat.category_name,
+    return {
+        "page": page,
+        "limit": limit,
+        "total_jobs": total_jobs,
+        "total_pages": ceil(total_jobs / limit) if total_jobs else 0,
+        "jobs": jobs,
+    }
 
-                    ct.contract_type
 
-                FROM jobs j
+def get_job_by_id(db: Session, job_id: int):
+    result = db.execute(
+        text("""
+            SELECT
+                j.job_id,
+                j.title,
+                j.description,
+                j.redirect_url,
+                j.salary_min,
+                j.salary_max,
+                j.created_date,
+                c.company_name,
+                l.city,
+                l.state,
+                l.country,
+                cat.category_name,
+                ct.contract_type
 
-                LEFT JOIN companies c
-                    ON j.company_id = c.company_id
+            FROM jobs j
 
-                LEFT JOIN locations l
-                    ON j.location_id = l.location_id
+            LEFT JOIN companies c
+                ON j.company_id = c.company_id
 
-                LEFT JOIN categories cat
-                    ON j.category_id = cat.category_id
+            LEFT JOIN locations l
+                ON j.location_id = l.location_id
 
-                LEFT JOIN contract_types ct
-                    ON j.contract_type_id = ct.contract_type_id
+            LEFT JOIN categories cat
+                ON j.category_id = cat.category_id
 
-                {where_clause}
+            LEFT JOIN contract_types ct
+                ON j.contract_type_id = ct.contract_type_id
 
-                {order_clause}
+            WHERE j.job_id = :job_id;
+        """),
+        {"job_id": job_id},
+    )
 
-                LIMIT :limit
-                OFFSET :offset;
+    job = result.mappings().fetchone()
 
-            """),
-            parameters
-        )
+    if job is None:
+        return None
 
-        jobs = [dict(row) for row in result.mappings()]
-
-        return {
-            "page": page,
-            "limit": limit,
-            "total_jobs": total_jobs,
-            "total_pages": ceil(total_jobs / limit) if total_jobs else 0,
-            "jobs": jobs
-        }
-
-def get_job_by_id(job_id: int):
-
-    with engine.connect() as connection:
-
-        result = connection.execute(
-
-            text("""
-                SELECT
-
-                    j.job_id,
-                    j.title,
-                    j.description,
-
-                    j.redirect_url,
-
-                    j.salary_min,
-                    j.salary_max,
-
-                    j.created_date,
-
-                    c.company_name,
-
-                    l.city,
-                    l.state,
-                    l.country,
-
-                    cat.category_name,
-
-                    ct.contract_type
-
-                FROM jobs j
-
-                LEFT JOIN companies c
-                    ON j.company_id = c.company_id
-
-                LEFT JOIN locations l
-                    ON j.location_id = l.location_id
-
-                LEFT JOIN categories cat
-                    ON j.category_id = cat.category_id
-
-                LEFT JOIN contract_types ct
-                    ON j.contract_type_id = ct.contract_type_id
-
-                WHERE j.job_id = :job_id;
-            """),
-
-            {
-                "job_id": job_id
-            }
-
-        )
-
-        job = result.mappings().fetchone()
-
-        if job is None:
-            return None
-
-        return dict(job)
+    return dict(job)
