@@ -78,10 +78,6 @@ def get_category_id(category_name):
 
         return result.fetchone().category_id
     
-from sqlalchemy import text
-
-from src.database import engine
-
 #Contract Type Loader
 
 def get_contract_type_id(contract_type):
@@ -191,9 +187,6 @@ def get_location_id(location):
 
 # Job Loader
 
-from sqlalchemy import text
-
-from src.database import engine
 
 
 def load_job(job_data):
@@ -300,3 +293,16 @@ def load_job(job_data):
         )
 
         return result.fetchone().job_id
+
+def load_jobs(transformed_jobs):
+    """
+    Load all transformed jobs into the database.
+    """
+
+    loaded = 0
+
+    for job in transformed_jobs:
+        load_job(job)
+        loaded += 1
+
+    return loaded

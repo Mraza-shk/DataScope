@@ -1,12 +1,13 @@
 from src.extract import AdzunaClient
 from src.transform import transform_jobs
-from src.load import load_job
+from src.load import load_jobs
 
 
 def main():
-    print("===================================")
+    print("=" * 40)
     print("      DataScope ETL Pipeline")
-    print("===================================\n")
+    print("=" * 40)
+    print()
 
     # -------------------------
     # Extract
@@ -19,7 +20,8 @@ def main():
 
     total_jobs = len(raw_data["results"])
 
-    print(f"✓ Extracted {total_jobs} jobs\n")
+    print(f"✓ Extracted {total_jobs} jobs")
+    print()
 
     # -------------------------
     # Transform
@@ -28,24 +30,22 @@ def main():
 
     transformed_jobs = transform_jobs(raw_data)
 
-    print(f"✓ Transformed {len(transformed_jobs)} jobs\n")
+    print(f"✓ Transformed {len(transformed_jobs)} jobs")
+    print()
 
     # -------------------------
     # Load
     # -------------------------
     print("Starting load...")
 
-    loaded = 0
+    loaded = load_jobs(transformed_jobs)
 
-    for job in transformed_jobs:
-        load_job(job)
-        loaded += 1
+    print(f"✓ Loaded {loaded} jobs")
+    print()
 
-    print(f"✓ Loaded {loaded} jobs\n")
-
-    print("===================================")
-    print(" ETL Pipeline Completed Successfully")
-    print("===================================")
+    print("=" * 40)
+    print("ETL Pipeline Completed Successfully")
+    print("=" * 40)
 
 
 if __name__ == "__main__":

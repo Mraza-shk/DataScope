@@ -2,10 +2,6 @@ from sqlalchemy import text
 
 from src.database import engine
 
-from sqlalchemy import text
-
-from src.database import engine
-
 from math import ceil
 
 def get_jobs(

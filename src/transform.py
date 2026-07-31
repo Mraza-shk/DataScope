@@ -19,15 +19,22 @@ def parse_location(area):
         }
 
     country = area[0]
-    state = area[1] if len(area) >= 2 else None
-    city = area[-1]
+
+    state = None
+    city = None
+
+    if len(area) == 2:
+        state = area[1]
+
+    elif len(area) >= 3:
+        state = area[-2]
+        city = area[-1]
 
     return {
         "country": country,
         "state": state,
         "city": city
     }
-
 
 def transform_job(job):
     """

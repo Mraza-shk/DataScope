@@ -21,7 +21,7 @@ class AdzunaClient:
         # Reuse the same HTTP connection for better performance.
         self.session = requests.Session()
 
-    def fetch_jobs(self, page: int = 1):
+    def fetch_jobs(self, page: int = 10):
         """Fetch job listings from the Adzuna API.
 
         Returns:
