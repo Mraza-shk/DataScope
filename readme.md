@@ -192,14 +192,14 @@ Frontend
 * Country filtering
 * Job detail endpoint
 * Swagger API documentation
-
-## In Progress
-
 * Frontend application
 * Deployment
 * Data quality improvements
-* Dashboard & analytics
+* Dockerization
 
+## Yet to implement
+* Dashboards
+* UI and UX improvements
 ---
 
 # Project Goal
