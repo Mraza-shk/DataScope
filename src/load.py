@@ -1,8 +1,11 @@
+from datetime import datetime, timedelta
+
 from sqlalchemy import text
 
 from src.database import engine
 
-#Company Loader
+
+# Company Loader
 
 def get_company_id(company_name):
     """
@@ -77,7 +80,7 @@ def get_category_id(category_name):
         )
 
         return result.fetchone().category_id
-    
+
 #Contract Type Loader
 
 def get_contract_type_id(contract_type):
@@ -120,7 +123,7 @@ def get_contract_type_id(contract_type):
         )
 
         return result.fetchone().contract_type_id
-    
+
 # Location Loader
 
 def get_location_id(location):
@@ -187,14 +190,13 @@ def get_location_id(location):
 
 # Job Loader
 
-
-
 def load_job(job_data):
     """
     Load one transformed job into the database.
 
     Returns the job_id.
     """
+
     with engine.begin() as connection:
 
         # -------------------------
@@ -215,11 +217,11 @@ def load_job(job_data):
 
         if row:
             return row.job_id
-        
+
         # -------------------------
         # Resolve foreign keys
         # -------------------------
-        
+
         company_id = get_company_id(
             job_data["company"]["company_name"]
         )
@@ -306,3 +308,22 @@ def load_jobs(transformed_jobs):
         loaded += 1
 
     return loaded
+
+
+def cleanup_old_jobs(days: int = 15):
+    """
+    Delete jobs older than the specified number of days (default 15).
+    Returns the number of deleted rows.
+    """
+    cutoff_date = (datetime.utcnow() - timedelta(days=days)).date()
+
+    with engine.begin() as connection:
+        result = connection.execute(
+            text("""
+                DELETE FROM jobs
+                WHERE created_date < :cutoff_date
+            """),
+            {"cutoff_date": cutoff_date},
+        )
+
+        return result.rowcount

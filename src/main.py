@@ -1,12 +1,20 @@
 from src.extract import AdzunaClient
 from src.transform import transform_jobs
-from src.load import load_jobs
+from src.load import load_jobs, cleanup_old_jobs
 
 
 def main():
     print("=" * 40)
     print("      DataScope ETL Pipeline")
     print("=" * 40)
+    print()
+
+    # -------------------------
+    # Cleanup old jobs (> 15 days)
+    # -------------------------
+    print("Cleaning up jobs older than 15 days...")
+    deleted = cleanup_old_jobs(days=15)
+    print(f"[ok] Deleted {deleted} old jobs")
     print()
 
     # -------------------------
@@ -20,7 +28,7 @@ def main():
 
     total_jobs = len(raw_data["results"])
 
-    print(f"✓ Extracted {total_jobs} jobs")
+    print(f"[ok] Extracted {total_jobs} jobs")
     print()
 
     # -------------------------
@@ -30,7 +38,7 @@ def main():
 
     transformed_jobs = transform_jobs(raw_data)
 
-    print(f"✓ Transformed {len(transformed_jobs)} jobs")
+    print(f"[ok] Transformed {len(transformed_jobs)} jobs")
     print()
 
     # -------------------------
@@ -40,7 +48,7 @@ def main():
 
     loaded = load_jobs(transformed_jobs)
 
-    print(f"✓ Loaded {loaded} jobs")
+    print(f"[ok] Loaded {loaded} jobs")
     print()
 
     print("=" * 40)

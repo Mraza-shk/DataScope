@@ -126,7 +126,7 @@ class AdzunaClient:
                 successful_pages += 1
 
                 print(
-                    f"✓ Page {page}: "
+                    f"[ok] Page {page}: "
                     f"{len(jobs)} jobs"
                 )
 
@@ -135,7 +135,7 @@ class AdzunaClient:
                 failed_pages.append(page)
 
                 print(
-                    f"✗ Page {page} failed: {error}"
+                    f"[x] Page {page} failed: {error}"
                 )
 
             # Respect API rate limits

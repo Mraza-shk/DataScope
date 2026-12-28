@@ -39,13 +39,21 @@ def parse_location(area):
 def transform_job(job):
     """
     Transform one raw Adzuna job into the DataScope schema.
+
+    Uses .get() with sensible defaults so a missing or incomplete
+    Adzuna record (e.g. no company.display_name) won't crash the ETL.
     """
 
-    location = parse_location(job["location"]["area"])
+    location = parse_location(
+        (job.get("location") or {}).get("area")
+    )
+
+    company = job.get("company") or {}
+    category = job.get("category") or {}
 
     transformed = {
         "company": {
-            "company_name": job["company"]["display_name"]
+            "company_name": company.get("display_name") or "Unknown Company"
         },
 
         "location": {
@@ -57,7 +65,7 @@ def transform_job(job):
         },
 
         "category": {
-            "category_name": job["category"]["label"]
+            "category_name": category.get("label") or "Uncategorized"
         },
 
         "contract_type": {
@@ -65,10 +73,10 @@ def transform_job(job):
         },
 
         "job": {
-            "adzuna_job_id": job["id"],
-            "title": job["title"],
+            "adzuna_job_id": str(job.get("id")) if job.get("id") is not None else None,
+            "title": job.get("title"),
             "description": job.get("description"),
-            "redirect_url": job["redirect_url"],
+            "redirect_url": job.get("redirect_url"),
             "salary_min": job.get("salary_min"),
             "salary_max": job.get("salary_max"),
             "salary_currency": job.get("salary_currency"),
