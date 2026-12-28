@@ -1,147 +1,105 @@
-.job-card-link{
-
-    text-decoration:none;
-
-    color:inherit;
-
-    display:block;
-
+.job-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }
 
-.jobcard{
-
-    background:white;
-
-    border:1px solid #e5e7eb;
-
-    border-radius:12px;
-
-    padding:24px;
-
-    cursor:pointer;
-
-    transition:.25s ease;
-
+.jobcard {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
-.jobcard:hover{
-
-    transform:translateY(-4px);
-
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
-
+.jobcard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--color-shadow-lg);
+    border-color: var(--color-accent-border);
 }
 
-.jobcard-top{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:flex-start;
-
-    margin-bottom:18px;
-
-    gap:20px;
-
+.jobcard-top {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.75rem;
+    gap: 0.5rem;
 }
 
-.jobcard h2{
-
-    font-size:1.3rem;
-
-    color:#111827;
-
-    margin-bottom:6px;
-
+.jobcard-top .match-badge {
+    background: var(--color-accent-bg);
+    color: var(--color-accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.25rem;
 }
 
-.company{
-
-    color:#2563eb;
-
-    font-weight:600;
-
+.jobcard h2 {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
 }
 
-.jobcard-details{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:14px;
-
-    margin-bottom:18px;
-
+.company {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
-.jobcard-details span{
-
-    background:#f9fafb;
-
-    color:#6b7280;
-
-    padding:8px 14px;
-
-    border-radius:8px;
-
-    font-size:.9rem;
-
+.jobcard-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
 }
 
-.description{
-
-    color:#4b5563;
-
-    line-height:1.7;
-
+.jobcard-details span {
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
 }
 
-.jobcard-actions{
-
-    display:flex;
-
-    align-items:center;
-
+.description {
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    font-size: 0.9rem;
+    flex: 1;
 }
 
-.bookmark-btn{
-
-    width:46px;
-
-    height:46px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#f3f4f6;
-
-    font-size:1.35rem;
-
-    cursor:pointer;
-
-    transition:.2s;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
+.jobcard-actions {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
 }
 
-.bookmark-btn:hover{
-
-    background:#dbeafe;
-
-    transform:scale(1.08);
-
+.bookmark-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 0.75rem;
+    background: var(--color-bg);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.bookmark-btn:active{
+.bookmark-btn:hover {
+    background: var(--color-accent-bg);
+    transform: scale(1.08);
+}
 
-    transform:scale(.95);
-
+.bookmark-btn:active {
+    transform: scale(0.95);
 }

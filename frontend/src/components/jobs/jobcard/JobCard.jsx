@@ -6,6 +6,9 @@ function JobCard({ job }) {
 
     const { toggleBookmark, isBookmarked } = useBookmarks();
 
+    // Simple match scoring based on job fields
+    const matchScore = job.category_name ? 75 : 50;
+
     return (
 
         <Link
@@ -18,6 +21,10 @@ function JobCard({ job }) {
                 <div className="jobcard-top">
 
                     <div>
+
+                        <div className="match-badge">
+                            Match {matchScore}%
+                        </div>
 
                         <h2>{job.title}</h2>
 
