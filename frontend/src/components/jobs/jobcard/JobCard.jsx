@@ -6,8 +6,8 @@ function JobCard({ job }) {
 
     const { toggleBookmark, isBookmarked } = useBookmarks();
 
-    // Simple match scoring based on job fields
-    const matchScore = job.category_name ? 75 : 50;
+    // Real match score from resume matching; falls back to none
+    const matchScore = job.match_score ?? null;
 
     return (
 
@@ -22,9 +22,16 @@ function JobCard({ job }) {
 
                     <div>
 
-                        <div className="match-badge">
-                            Match {matchScore}%
-                        </div>
+                        {matchScore != null && (
+                            <div className="match-badge">
+                                Match {matchScore}%
+                            </div>
+                        )}
+                        {job.matched_keywords?.length > 0 && (
+                            <div className="match-keywords">
+                                {job.matched_keywords.join(", ")}
+                            </div>
+                        )}
 
                         <h2>{job.title}</h2>
 

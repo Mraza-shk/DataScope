@@ -4,6 +4,7 @@ import SearchBar from "../../components/jobs/searchbar/SearchBar";
 import Filters from "../../components/jobs/filters/Filters";
 import JobList from "../../components/jobs/joblist/JobList";
 import Pagination from "../../components/jobs/pagination/Pagination";
+import ResumeMatch from "../../components/jobs/resumematch/ResumeMatch";
 import Footer from "../../components/layout/footer/Footer";
 import useJobs from "../../hooks/useJobs";
 import { useState } from "react";
@@ -38,6 +39,7 @@ function Home() {
     } = useJobs();
 
     const [isExpanded, setIsExpanded] = useState(false);
+    const [matchedJobs, setMatchedJobs] = useState(null);
 
     const handleQuickFilter = (tech) => {
         setSearch(tech);
@@ -64,13 +66,16 @@ function Home() {
                 <Hero />
 
                 <div className="quick-filters-section">
-                    <button
-                        className="expand-toggle-btn"
-                        onClick={() => setIsExpanded(!isExpanded)}
-                    >
+                    <div className="top-actions">
+                        <ResumeMatch onResults={(data) => setMatchedJobs(data.jobs)} />
+                        <button
+                            className="expand-toggle-btn"
+                            onClick={() => setIsExpanded(!isExpanded)}
+                        >
                         <span>🔍 Select Tech Stack</span>
                         <span className={`arrow ${isExpanded ? 'open' : ''}`}>▼</span>
                     </button>
+                    </div>
 
                     {isExpanded && (
                         <div className="quick-filters-grid push-out">
@@ -109,7 +114,7 @@ function Home() {
                 </div>
 
                 <JobList
-                    jobs={jobs}
+                    jobs={matchedJobs || jobs}
                     loading={loading}
                     error={error}
                 />

@@ -1,0 +1,58 @@
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0 1rem;
+}
+
+.resume-match-btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--color-accent, #3b82f6);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.resume-match-btn:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.resume-match-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.resume-match-file {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary, #6b7280);
+    font-style: italic;
+}
+
+.resume-match-error {
+    width: 100%;
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.resume-match-remove {
+    margin-left: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: #ef4444;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.resume-match-remove:hover {
+    opacity: 0.9;
+}

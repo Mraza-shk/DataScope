@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "/api";
 
 export async function getJobs({
     page = 1,
@@ -10,7 +10,6 @@ export async function getJobs({
 } = {}) {
 
     const params = new URLSearchParams();
-
     params.append("page", page);
 
     if (search) params.append("search", search);
@@ -32,10 +31,22 @@ export async function getJobs({
 
 export async function getJob(jobId) {
     const response = await fetch(`${API_URL}/jobs/${jobId}`);
-
     if (!response.ok) {
         throw new Error("Failed to fetch job");
     }
+    return response.json();
+}
 
+export async function matchResume(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await fetch(`${API_URL}/match-resume`, {
+        method: "POST",
+        body: formData,
+    });
+    if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.detail || "Failed to match resume");
+    }
     return response.json();
 }
